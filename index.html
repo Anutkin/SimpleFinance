@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SimpleFinance Invoice & Receipt</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">SF</div>
+          <div>
+            <strong>SimpleFinance</strong>
+            <span>Invoice & Receipt</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard" type="button">Dashboard</button>
+          <button class="nav-item" data-view="company" type="button">Company</button>
+          <button class="nav-item" data-view="customers" type="button">Customers</button>
+          <button class="nav-item" data-view="invoices" type="button">Invoices</button>
+          <button class="nav-item" data-view="receipts" type="button">Receipts</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Document workspace</p>
+            <h1 id="viewTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="secondary-button" id="resetDemoButton" type="button">Reset sample</button>
+            <button class="primary-button" id="quickInvoiceButton" type="button">New invoice</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView">
+          <div class="stats-grid">
+            <div class="stat">
+              <span>Total invoices</span>
+              <strong id="statInvoices">0</strong>
+            </div>
+            <div class="stat">
+              <span>Unpaid invoices</span>
+              <strong id="statUnpaid">0</strong>
+            </div>
+            <div class="stat">
+              <span>Total receipts</span>
+              <strong id="statReceipts">0</strong>
+            </div>
+            <div class="stat">
+              <span>Received</span>
+              <strong id="statReceived">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="section-band">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Recent work</p>
+                <h2>Latest invoices</h2>
+              </div>
+              <button class="text-button" data-view-jump="invoices" type="button">View all</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="right">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="recentInvoicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="companyView">
+          <form class="form-grid" id="companyForm">
+            <div class="section-heading full">
+              <div>
+                <p class="eyebrow">Seller profile</p>
+                <h2>Company address</h2>
+              </div>
+              <button class="primary-button" type="submit">Save company</button>
+            </div>
+            <label>
+              Company name
+              <input id="companyName" required>
+            </label>
+            <label>
+              Tax ID / Registration no.
+              <input id="companyTaxId">
+            </label>
+            <label class="full">
+              Address
+              <textarea id="companyAddress" rows="3" required></textarea>
+            </label>
+            <label>
+              Phone
+              <input id="companyPhone">
+            </label>
+            <label>
+              Email
+              <input id="companyEmail" type="email">
+            </label>
+            <label>
+              Website
+              <input id="companyWebsite">
+            </label>
+            <label>
+              Prepared by
+              <input id="companyPreparedBy">
+            </label>
+            <label>
+              Bank name
+              <input id="companyBankName">
+            </label>
+            <label>
+              Account name
+              <input id="companyAccountName">
+            </label>
+            <label>
+              Account no.
+              <input id="companyAccountNumber">
+            </label>
+          </form>
+        </section>
+
+        <section class="view" id="customersView">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Contact book</p>
+              <h2>Customer address info</h2>
+            </div>
+            <button class="primary-button" id="newCustomerButton" type="button">Add customer</button>
+          </div>
+          <div class="split-layout">
+            <form class="form-grid compact" id="customerForm">
+              <input id="customerId" type="hidden">
+              <label class="full">
+                Customer name
+                <input id="customerName" required>
+              </label>
+              <label class="full">
+                Address
+                <textarea id="customerAddress" rows="4" required></textarea>
+              </label>
+              <label>
+                Tax ID
+                <input id="customerTaxId">
+              </label>
+              <label>
+                Phone
+                <input id="customerPhone">
+              </label>
+              <label class="full">
+                Email
+                <input id="customerEmail" type="email">
+              </label>
+              <div class="form-actions full">
+                <button class="secondary-button" id="cancelCustomerButton" type="button">Clear</button>
+                <button class="primary-button" type="submit">Save customer</button>
+              </div>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Tax ID</th>
+                    <th>Phone</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="customersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="invoicesView">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Billing</p>
+              <h2>Create invoice</h2>
+            </div>
+            <button class="primary-button" id="newInvoiceButton" type="button">New invoice</button>
+          </div>
+          <form class="document-form" id="invoiceForm">
+            <input id="invoiceId" type="hidden">
+            <div class="form-grid">
+              <label>
+                Invoice no.
+                <input id="invoiceNumber" readonly>
+              </label>
+              <label>
+                Customer
+                <select id="invoiceCustomer" required></select>
+              </label>
+              <label>
+                Issue date
+                <input id="invoiceDate" type="date" required>
+              </label>
+              <label>
+                Due date
+                <input id="invoiceDueDate" type="date" required>
+              </label>
+              <label>
+                VAT %
+                <input id="invoiceVat" min="0" step="0.01" type="number" value="7">
+              </label>
+              <label>
+                Status
+                <select id="invoiceStatus">
+                  <option value="draft">Draft</option>
+                  <option value="sent">Sent</option>
+                  <option value="paid">Paid</option>
+                </select>
+              </label>
+            </div>
+            <div class="line-items">
+              <div class="line-items-head">
+                <h3>Items</h3>
+                <button class="secondary-button" id="addInvoiceItemButton" type="button">Add item</button>
+              </div>
+              <div id="invoiceItems"></div>
+            </div>
+            <label>
+              Notes
+              <textarea id="invoiceNotes" rows="3"></textarea>
+            </label>
+            <div class="document-footer">
+              <div class="totals" id="invoiceTotals"></div>
+              <div class="form-actions">
+                <button class="secondary-button" id="clearInvoiceButton" type="button">Clear</button>
+                <button class="primary-button" type="submit">Save invoice</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-wrap document-list">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Customer</th>
+                  <th>Issue date</th>
+                  <th>Status</th>
+                  <th class="right">Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="invoicesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="receiptsView">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Payments</p>
+              <h2>Create receipt ref. invoice</h2>
+            </div>
+            <button class="primary-button" id="newReceiptButton" type="button">New receipt</button>
+          </div>
+          <form class="document-form" id="receiptForm">
+            <input id="receiptId" type="hidden">
+            <div class="form-grid">
+              <label>
+                Receipt no.
+                <input id="receiptNumber" readonly>
+              </label>
+              <label>
+                Reference invoice
+                <select id="receiptInvoice" required></select>
+              </label>
+              <label>
+                Receipt date
+                <input id="receiptDate" type="date" required>
+              </label>
+              <label>
+                Payment method
+                <select id="receiptMethod">
+                  <option>Bank transfer</option>
+                  <option>Cash</option>
+                  <option>Credit card</option>
+                  <option>Cheque</option>
+                </select>
+              </label>
+              <label>
+                Amount received
+                <input id="receiptAmount" min="0" step="0.01" type="number" required>
+              </label>
+              <label>
+                Payment reference
+                <input id="receiptPaymentRef">
+              </label>
+            </div>
+            <label>
+              Notes
+              <textarea id="receiptNotes" rows="3"></textarea>
+            </label>
+            <div class="document-footer">
+              <div class="totals" id="receiptSummary"></div>
+              <div class="form-actions">
+                <button class="secondary-button" id="clearReceiptButton" type="button">Clear</button>
+                <button class="primary-button" type="submit">Save receipt</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-wrap document-list">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th class="right">Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="receiptsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="printDialog">
+      <div class="dialog-actions no-print">
+        <button class="secondary-button" id="closePrintButton" type="button">Close</button>
+        <button class="primary-button" id="printButton" type="button">Print</button>
+      </div>
+      <div id="printArea"></div>
+    </dialog>
+    <div id="printHost" aria-hidden="true"></div>
+
+    <template id="lineItemTemplate">
+      <div class="item-row">
+        <label>
+          ID / Code
+          <input class="item-code">
+        </label>
+        <label>
+          Description
+          <input class="item-description" required>
+        </label>
+        <label>
+          Qty
+          <input class="item-qty" min="0" step="0.01" type="number" value="1">
+        </label>
+        <label>
+          Unit price
+          <input class="item-price" min="0" step="0.01" type="number" value="0">
+        </label>
+        <label>
+          Discount
+          <input class="item-discount" min="0" step="0.01" type="number" value="0">
+        </label>
+        <button class="icon-button remove-item" type="button" aria-label="Remove item">×</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

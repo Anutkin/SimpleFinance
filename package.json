@@ -1,0 +1,13 @@
+{
+  "name": "simplefinance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Invoice and receipt app with a SQLite-backed Node server.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
